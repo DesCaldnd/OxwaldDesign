@@ -8,7 +8,7 @@ on:
 jobs:
   package:
     name: Package analyze & test
-    runs-on: ubuntu-latest
+    runs-on: oxwald-k3s
     steps:
       - uses: actions/checkout@v4
 
@@ -28,7 +28,7 @@ jobs:
 
   storybook:
     name: Storybook analyze, test & web build
-    runs-on: ubuntu-latest
+    runs-on: oxwald-k3s
     steps:
       - uses: actions/checkout@v4
 
