@@ -3,11 +3,15 @@ name: CI
 on:
   push:
     branches: [main]
-  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   package:
     name: Package analyze & test
+    if: github.actor == 'DesCaldnd' && github.repository == 'DesCaldnd/OxwaldDesign'
     runs-on: oxwald-k3s
     steps:
       - uses: actions/checkout@v4
@@ -35,6 +39,7 @@ jobs:
 
   storybook:
     name: Storybook analyze, test & web build
+    if: github.actor == 'DesCaldnd' && github.repository == 'DesCaldnd/OxwaldDesign'
     runs-on: oxwald-k3s
     steps:
       - uses: actions/checkout@v4
