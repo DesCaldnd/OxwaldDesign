@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  package:
+    name: Package analyze & test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Analyze package
+        run: flutter analyze
+
+      - name: Run package tests
+        run: flutter test
+
+  storybook:
+    name: Storybook analyze, test & web build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Install package dependencies
+        run: flutter pub get
+
+      - name: Install storybook dependencies
+        working-directory: storybook
+        run: flutter pub get
+
+      - name: Analyze storybook
+        working-directory: storybook
+        run: flutter analyze
+
+      - name: Run storybook tests
+        working-directory: storybook
+        run: flutter test
+
+      - name: Build storybook for web
+        working-directory: storybook
+        run: flutter build web --release
