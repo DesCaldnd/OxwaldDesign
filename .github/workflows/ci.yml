@@ -12,6 +12,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Install system dependencies
+        run: |
+          if ! command -v xz >/dev/null 2>&1 || ! command -v unzip >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends xz-utils unzip libglu1-mesa
+          fi
+
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
@@ -31,6 +38,13 @@ jobs:
     runs-on: oxwald-k3s
     steps:
       - uses: actions/checkout@v4
+
+      - name: Install system dependencies
+        run: |
+          if ! command -v xz >/dev/null 2>&1 || ! command -v unzip >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends xz-utils unzip libglu1-mesa
+          fi
 
       - uses: subosito/flutter-action@v2
         with:
